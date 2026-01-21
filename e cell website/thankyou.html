@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | IGNITE 26</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        .thankyou-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            color: #fff;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .success-orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(112, 0, 255, 0.15) 0%, transparent 70%);
+            filter: blur(50px);
+            z-index: 0;
+            animation: floatOrb 10s ease-in-out infinite;
+        }
+
+        @keyframes floatOrb {
+
+            0%,
+            100% {
+                transform: translate(-20%, -20%) scale(1);
+            }
+
+            50% {
+                transform: translate(20%, 20%) scale(1.2);
+            }
+        }
+
+        .thankyou-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            padding: 2rem;
+        }
+
+        .check-icon {
+            font-size: 5rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            display: inline-block;
+            text-shadow: 0 0 30px var(--accent);
+        }
+
+        .thankyou-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .thankyou-msg {
+            font-family: 'Satoshi', sans-serif;
+            color: #888;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .redirect-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .timer-bar-base {
+            width: 300px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .timer-bar-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .timer-text {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 0.8rem;
+            color: #555;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="thankyou-section">
+        <div class="success-orb"></div>
+        <div class="thankyou-content">
+            <span class="check-icon">✦</span>
+            <h1 class="thankyou-title">Success</h1>
+            <p class="thankyou-msg">Your identity has been verified. Your personalized summit pass is being generated.
+            </p>
+
+            <div class="redirect-wrapper">
+                <div class="timer-bar-base">
+                    <div class="timer-bar-fill" id="timerFill"></div>
+                </div>
+                <span class="timer-text">Returning to Terminal in <span id="seconds">6</span>s</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animations
+        gsap.from(".thankyou-content > *", {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            stagger: 0.2,
+            ease: "expo.out"
+        });
+
+        // Redirect Timer
+        let secondsLeft = 6;
+        const secondsEl = document.getElementById('seconds');
+        const fillEl = document.getElementById('timerFill');
+
+        const timer = setInterval(() => {
+            secondsLeft--;
+            secondsEl.textContent = secondsLeft;
+
+            if (secondsLeft <= 0) {
+                clearInterval(timer);
+                window.location.href = "tickets.html";
+            }
+        }, 1000);
+
+        // Animate Fill
+        gsap.to(fillEl, {
+            width: "100%",
+            duration: 6,
+            ease: "linear"
+        });
+    </script>
+</body>
+
+</html>

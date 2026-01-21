@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-CELL | RSCOE Summit '26</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- 3D BACKGROUND CANVAS -->
+    <div id="gl-canvas"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+        <a href="index.html" class="logo">E-CELL</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="speakers.html" class="nav-link nav-active">E-Summit</a>
+            <a href="index.html#past-events" class="nav-link">Past Events</a>
+            <a href="index.html#about" class="nav-link">About</a>
+            <a href="tickets.html" class="nav-link nav-btn-highlight">Get Passes</a>
+        </div>
+    </nav>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="speakers.html" class="mobile-nav-item active">
+            <i class="fa-solid fa-rocket"></i>
+            <span>Summit</span>
+        </a>
+        <a href="tickets.html" class="mobile-nav-item">
+            <i class="fa-solid fa-ticket"></i>
+            <span>Passes</span>
+        </a>
+        <a href="details.html" class="mobile-nav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Register</span>
+        </a>
+    </nav>
+
+    <!-- CYBER-GRID LANDING -->
+    <section id="speakers" class="section">
+
+        <!-- CYBER SCENE CONTAINER -->
+        <div class="cyber-scene">
+
+            <!-- MOVING GRID FLOOR -->
+            <div class="cyber-grid-floor"></div>
+
+            <!-- FLOATING CONTENT -->
+            <div class="cyber-content" style="text-align: center; z-index: 2;">
+                <!-- GLITCH TEXT TITLE -->
+                <h1 class="cyber-glitch-text" data-text="E-SUMMIT '26" style="margin-bottom: 0.5rem; line-height: 1;">
+                    E-SUMMIT '26
+                </h1>
+
+                <p
+                    style="font-family: 'Satoshi', sans-serif; color: #aaa; font-size: 1.2rem; letter-spacing: 8px; text-transform: uppercase; margin-bottom: 4rem;">
+                    [ THE VOICES OF TOMORROW ]
+                </p>
+
+                <!-- 3D COMING SOON BLOCK -->
+                <div data-tilt
+                    style="display: inline-flex; flex-direction: column; justify-content: center; align-items: center; width: 600px; height: 350px; border: 1px solid rgba(112,0,255,0.3); background: rgba(5,5,5,0.9); position: relative; overflow: hidden; transform-style: preserve-3d; border-radius: 4px; box-shadow: 0 0 50px rgba(112,0,255,0.1);">
+
+                    <!-- Glow Effect Layer -->
+                    <div class="sp-holo-glow"></div>
+
+                    <!-- Background Pulse -->
+                    <div
+                        style="position: absolute; width: 100%; height: 100%; background: radial-gradient(circle, rgba(112,0,255,0.1) 0%, transparent 60%); animation: pulse 3s infinite; transform: translateZ(-50px);">
+                    </div>
+
+                    <div style="text-align: center; z-index: 2; transform: translateZ(40px);">
+                        <div style="font-size: 2rem; margin-bottom: 1rem; color: #fff; opacity: 0.8;">❖</div>
+                        <h2
+                            style="font-family: 'Clash Display', sans-serif; font-size: 3.5rem; color: #fff; margin: 0; text-transform: uppercase; letter-spacing: 5px;">
+                            Coming Soon</h2>
+                        <p
+                            style="font-family: 'Satoshi', sans-serif; color: #7000ff; letter-spacing: 3px; margin-top: 1rem; font-size: 0.8rem;">
+                            AWAITING SIGNAL DECRYPTION...</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER LINK -->
+    <div style="text-align: center; margin-bottom: 2rem; color: #333; font-family: 'Satoshi', sans-serif;">
+        <p>© 2026 E-CELL RSCOE</p>
+    </div>
+
+    <script src="js/main.js"></script>
+    <div class="lapis-footer">
+        Website Made By <span>Lapis and Corporation</span>
+    </div>
+</body>
+
+</html>

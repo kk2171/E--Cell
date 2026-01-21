@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-CELL | RSCOE Summit '26</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- 3D BACKGROUND CANVAS -->
+    <div id="gl-canvas"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+        <a href="index.html" class="logo">E-CELL</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="speakers.html" class="nav-link">E-Summit</a>
+            <a href="#past-events" class="nav-link">Past Events</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="tickets.html" class="nav-link nav-btn-highlight">Get Passes</a>
+        </div>
+    </nav>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="speakers.html" class="mobile-nav-item">
+            <i class="fa-solid fa-rocket"></i>
+            <span>Summit</span>
+        </a>
+        <a href="tickets.html" class="mobile-nav-item">
+            <i class="fa-solid fa-ticket"></i>
+            <span>Passes</span>
+        </a>
+        <a href="details.html" class="mobile-nav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Register</span>
+        </a>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section class="section">
+        <div class="hero-content">
+            <h1 class="hero-title title-1">
+                <span>BEYOND</span>
+                <span>BOUNDARIES</span>
+            </h1>
+            <h1 class="hero-title title-2 invisible">
+                <span>E-SUMMIT '26</span>
+                <span class="hero-subtitle">BY E-CELL RSCOE</span>
+            </h1>
+        </div>
+    </section>
+
+    <!-- QUOTE SECTION -->
+    <section class="section" style="display:flex; align-items:center; justify-content:center;">
+        <h2
+            style="font-family: 'Clash Display', sans-serif; font-size: 3rem; text-align: center; line-height: 1.4; max-width: 800px;">
+            "Ideas are easy. <br><span style="color:#7000ff">Execution</span> is everything."
+        </h2>
+    </section>
+
+    <!-- SPONSORS SECTION -->
+    <section class="sponsors-section">
+        <h2 class="sponsors-header">OUR PARTNERS</h2>
+
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <div class="sponsor-card">GOOGLE</div>
+                <div class="sponsor-card">MICROSOFT</div>
+                <div class="sponsor-card">RED BULL</div>
+                <div class="sponsor-card">SPOTIFY</div>
+                <div class="sponsor-card">NOTION</div>
+                <div class="sponsor-card">FIGMA</div>
+                <div class="sponsor-card">LENSKART</div>
+                <div class="sponsor-card">BOAT</div>
+                <!-- Duplicate for seamless loop -->
+                <div class="sponsor-card">GOOGLE</div>
+                <div class="sponsor-card">MICROSOFT</div>
+                <div class="sponsor-card">RED BULL</div>
+                <div class="sponsor-card">SPOTIFY</div>
+                <div class="sponsor-card">NOTION</div>
+                <div class="sponsor-card">FIGMA</div>
+                <div class="sponsor-card">LENSKART</div>
+                <div class="sponsor-card">BOAT</div>
+            </div>
+        </div>
+    </section>
+
+    </section>
+    </section>
+
+    <!-- SECTION 4: SPEAKERS (LUMINESCENT GALLERY) -->
+    <section id="speakers" class="gallery-section">
+        <div class="gallery-bg-glow"></div>
+
+        <div class="gallery-wrapper">
+            <div class="gallery-header">
+                <span class="gallery-tag">LEGENDS OF THE SUMMIT</span>
+                <h2 class="gallery-title">The <span class="accent-text">Visionaries</span></h2>
+            </div>
+
+            <div class="gallery-track" id="gallery-track">
+                <!-- SPEAKER 1 -->
+                <div class="gallery-item" data-color="rgba(112, 0, 255, 0.4)">
+                    <div class="gallery-card">
+                        <div class="card-glass"></div>
+                        <div class="card-img-wrapper">
+                            <img src="assets/speakers/mba_chaiwala.jpg" alt="Prafull Billore">
+                            <div class="img-overlay"></div>
+                        </div>
+                        <div class="card-content">
+                            <span class="c-id">01</span>
+                            <div class="c-name-group">
+                                <h3 class="c-first">Prafull</h3>
+                                <h4 class="c-last">BILLORE</h4>
+                            </div>
+                            <p class="c-role">FOUNDER, MBA CHAIWALA</p>
+                            <div class="c-hover-info">
+                                <p>Unleashing the spirit of entrepreneurship across India.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPEAKER 2 -->
+                <div class="gallery-item offset-up" data-color="rgba(0, 255, 204, 0.4)">
+                    <div class="gallery-card">
+                        <div class="card-glass"></div>
+                        <div class="card-img-wrapper">
+                            <img src="assets/speakers/mahesh_kale.jpg" alt="Mahesh Kale">
+                            <div class="img-overlay"></div>
+                        </div>
+                        <div class="card-content">
+                            <span class="c-id">02</span>
+                            <div class="c-name-group">
+                                <h3 class="c-first">Mahesh</h3>
+                                <h4 class="c-last">KALE</h4>
+                            </div>
+                            <p class="c-role">NATIONAL AWARD WINNER</p>
+                            <div class="c-hover-info">
+                                <p>Revitalizing classical music for the modern generation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPEAKER 3 -->
+                <div class="gallery-item" data-color="rgba(255, 0, 128, 0.4)">
+                    <div class="gallery-card">
+                        <div class="card-glass"></div>
+                        <div class="card-img-wrapper">
+                            <img src="assets/speakers/murlikant_petkar.png" alt="Murlikant Petkar">
+                            <div class="img-overlay"></div>
+                        </div>
+                        <div class="card-content">
+                            <span class="c-id">03</span>
+                            <div class="c-name-group">
+                                <h3 class="c-first">Murlikant</h3>
+                                <h4 class="c-last">PETKAR</h4>
+                            </div>
+                            <p class="c-role">GOLD MEDALIST</p>
+                            <div class="c-hover-info">
+                                <p>A living testament to courage and human resilience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPEAKER 4 -->
+                <div class="gallery-item offset-up" data-color="rgba(78, 154, 255, 0.4)">
+                    <div class="gallery-card">
+                        <div class="card-glass"></div>
+                        <div class="card-img-wrapper">
+                            <img src="assets/speakers/sample_tech.png" alt="Siddharth Mehta">
+                            <div class="img-overlay"></div>
+                        </div>
+                        <div class="card-content">
+                            <span class="c-id">04</span>
+                            <div class="c-name-group">
+                                <h3 class="c-first">Siddharth</h3>
+                                <h4 class="c-last">MEHTA</h4>
+                            </div>
+                            <p class="c-role">TECH INNOVATOR</p>
+                            <div class="c-hover-info">
+                                <p>Pioneering the next frontier of artificial intelligence.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPEAKER 5 -->
+                <div class="gallery-item" data-color="rgba(255, 204, 0, 0.4)">
+                    <div class="gallery-card">
+                        <div class="card-glass"></div>
+                        <div class="card-img-wrapper">
+                            <img src="assets/speakers/sample_social.png" alt="Ananya Sharma">
+                            <div class="img-overlay"></div>
+                        </div>
+                        <div class="card-content">
+                            <span class="c-id">05</span>
+                            <div class="c-name-group">
+                                <h3 class="c-first">Ananya</h3>
+                                <h4 class="c-last">SHARMA</h4>
+                            </div>
+                            <p class="c-role">CHANGE MAKER</p>
+                            <div class="c-hover-info">
+                                <p>Integrating sustainable tech with community empowerment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PAST EVENTS (MOVED DOWN) -->
+    <section id="past-events" class="section">
+        <h2 class="section-header">Past Events</h2>
+        <div class="speaker-list">
+            <div class="speaker-item" style="border-top: none;">
+                <span class="speaker-name" style="font-size: 2rem;">Summit '25</span>
+                <span class="speaker-role">Flagship Event</span>
+            </div>
+            <div class="speaker-item">
+                <span class="speaker-name" style="font-size: 2rem;">Hackathon</span>
+                <span class="speaker-role">24H Coding</span>
+            </div>
+            <div class="speaker-item">
+                <span class="speaker-name" style="font-size: 2rem;">Talks</span>
+                <span class="speaker-role">Industry Leaders</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="lapis-footer" style="padding-bottom: 4rem;">
+        WEBSITE POWERED BY <span>LAPIS AND CORPORATION</span>
+    </div>
+
+    <!-- SECTION 5: ABOUT US -->
+    <section id="about" class="section">
+        <h2 class="section-header">About Us</h2>
+        <div style="max-width: 800px; font-size: 1.5rem; color: #aaa; line-height: 1.6; text-align: left;">
+            <p>E-Cell RSCOE is a student-run organization dedicated to fostering the spirit of entrepreneurship. We
+                bridge the gap between ideas and execution, providing a platform for the next generation of
+                changemakers.</p>
+            <br>
+            <p style="color: #555; font-size: 1rem;">© 2026 E-Cell RSCOE. All Rights Reserved.</p>
+        </div>
+    </section>
+
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

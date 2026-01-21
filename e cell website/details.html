@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | IGNITE 26</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,400,700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .details-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5%;
+            background: radial-gradient(circle at 0% 0%, rgba(112, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(0, 255, 242, 0.05) 0%, transparent 50%);
+        }
+
+        .details-card {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .details-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), #00fff2);
+        }
+
+        .form-header {
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .form-header h1 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .form-header p {
+            color: #888;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.2rem;
+            color: #fff;
+            font-family: 'Satoshi', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(112, 0, 255, 0.05);
+            box-shadow: 0 0 20px rgba(112, 0, 255, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 15px;
+            font-family: 'Clash Display', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            margin-top: 1rem;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            transform: scale(0.98);
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 40px rgba(112, 0, 255, 0.4);
+        }
+
+        .btn-deco {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- MINIMALIST GEOMETRIC PORTAL LOADER -->
+    <div id="loader"
+        style="position: fixed; inset: 0; background: #000; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;">
+
+        <div class="portal-frame"
+            style="position: relative; width: 220px; height: 220px; display: flex; align-items: center; justify-content: center;">
+            <!-- Rotating Thin Rings -->
+            <div class="p-ring"
+                style="position: absolute; width: 100%; height: 100%; border: 1px solid rgba(255,255,255,0.05); border-top: 1px solid var(--accent); border-radius: 50%; animation: rot-fwd 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;">
+            </div>
+            <div class="p-ring"
+                style="position: absolute; width: 75%; height: 75%; border: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid #00fff2; border-radius: 50%; animation: rot-bwd 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;">
+            </div>
+
+            <div style="text-align: center; z-index: 2;">
+                <span id="load-percent"
+                    style="font-family: 'Clash Display', sans-serif; font-size: 3.5rem; color: #fff; font-weight: 700; letter-spacing: -2px;">0%</span>
+            </div>
+        </div>
+
+        <div class="brand-reveal" style="margin-top: 4rem; text-align: center;">
+            <h2
+                style="font-family: 'Clash Display', sans-serif; font-size: 0.7rem; letter-spacing: 12px; color: #fff; text-transform: uppercase; margin: 0; opacity: 0.4;">
+                E-CELL RSCOE</h2>
+            <div id="load-line-progress"
+                style="width: 0%; height: 1px; background: #fff; margin: 1.5rem auto 0; box-shadow: 0 0 10px #fff; transition: width 0.1s linear;">
+            </div>
+        </div>
+
+        <style>
+            @keyframes rot-fwd {
+                0% {
+                    transform: rotate(0deg);
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            @keyframes rot-bwd {
+                0% {
+                    transform: rotate(0deg);
+                }
+
+                100% {
+                    transform: rotate(-360deg);
+                }
+            }
+        </style>
+    </div>
+
+    <nav class="nav">
+        <a href="index.html" class="logo">E-CELL</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="tickets.html" class="nav-link">Tickets</a>
+        </div>
+    </nav>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="speakers.html" class="mobile-nav-item">
+            <i class="fa-solid fa-rocket"></i>
+            <span>Summit</span>
+        </a>
+        <a href="tickets.html" class="mobile-nav-item">
+            <i class="fa-solid fa-ticket"></i>
+            <span>Passes</span>
+        </a>
+        <a href="details.html" class="mobile-nav-item active">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Register</span>
+        </a>
+    </nav>
+
+    <section class="details-section">
+        <div class="details-card">
+            <div class="btn-deco">✦</div>
+            <div class="form-header">
+                <h1>Registration</h1>
+                <p>Finalize your transition to the summit.</p>
+            </div>
+
+            <form id="regForm">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="+91 00000 00000" required>
+                </div>
+
+                <div class="grid-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="input-group">
+                        <label>Branch</label>
+                        <input type="text" placeholder="Comp / IT / Extc" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Year</label>
+                        <select required style="background: rgba(10,10,10,0.8);">
+                            <option value="" disabled selected>Select Year</option>
+                            <option>FE</option>
+                            <option>SE</option>
+                            <option>TE</option>
+                            <option>BE</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>College Name</label>
+                    <input type="text" placeholder="RSCOE, Pune" required>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">CONFIRM PASS</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // LOADER TIMEOUT & PROGRESS
+        window.addEventListener('load', () => {
+            let percent = 0;
+            const percentEl = document.getElementById('load-percent');
+            const progressLine = document.getElementById('load-line-progress');
+
+            const interval = setInterval(() => {
+                percent += Math.floor(Math.random() * 4) + 1;
+                if (percent >= 100) {
+                    percent = 100;
+                    clearInterval(interval);
+
+                    // Exit Loader
+                    setTimeout(() => {
+                        gsap.to("#loader", {
+                            opacity: 0,
+                            duration: 1,
+                            ease: "power2.inOut",
+                            onComplete: () => {
+                                document.getElementById('loader').style.display = 'none';
+                                // Reveal card
+                                gsap.from(".details-card", {
+                                    opacity: 0,
+                                    y: 40,
+                                    scale: 0.95,
+                                    duration: 1.2,
+                                    ease: "expo.out"
+                                });
+                            }
+                        });
+                    }, 500);
+                }
+
+                // Update UI based on percent
+                if (percentEl) percentEl.textContent = `${percent}%`;
+                if (progressLine) progressLine.style.width = `${percent}%`;
+            }, 40);
+        });
+
+        const form = document.getElementById('regForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = form.querySelector('input[type="text"]').value;
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = "AUTHENTICATING...";
+            btn.style.opacity = "1";
+            btn.style.background = "var(--accent)";
+            btn.style.color = "#fff";
+
+            // Save name for ticket personalization
+            localStorage.setItem('userName', name);
+
+            setTimeout(() => {
+                window.location.href = "thankyou.html";
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>

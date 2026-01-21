@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets | IGNITE 26</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="overflow-y:auto;">
+    <!-- CURSOR REMOVED -->
+    <div id="gl-canvas"></div>
+
+
+
+    <nav class="nav">
+        <a href="index.html" class="logo">E-CELL</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="speakers.html" class="nav-link">E-Summit</a>
+            <a href="index.html#past-events" class="nav-link">Past Events</a>
+            <a href="index.html#about" class="nav-link">About</a>
+            <a href="#" class="nav-link nav-btn-highlight">Get Passes</a>
+        </div>
+    </nav>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="speakers.html" class="mobile-nav-item">
+            <i class="fa-solid fa-rocket"></i>
+            <span>Summit</span>
+        </a>
+        <a href="tickets.html" class="mobile-nav-item active">
+            <i class="fa-solid fa-ticket"></i>
+            <span>Passes</span>
+        </a>
+        <a href="details.html" class="mobile-nav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Register</span>
+        </a>
+    </nav>
+
+    <section class="section"
+        style="padding-top: 150px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+
+
+
+        <!-- CONTENT OVERLAY -->
+        <div style="text-align: center; margin-bottom: 3rem; z-index: 2; position: relative;">
+            <h1 class="section-header"
+                style="opacity:1; font-size: 4rem; text-shadow: 0 0 30px rgba(112, 0, 255, 0.5); color: #fff;">SUMMIT
+                ACCESS</h1>
+            <p style="font-family: 'Satoshi', sans-serif; color: #888; letter-spacing: 4px; margin-top: 1rem;">YOUR
+                GATEWAY TO THE FUTURE</p>
+        </div>
+
+
+        <!-- TICKETING INTERFACE WRAPPER -->
+        <div id="ticketing-interface"
+            style="width: 100%; display: flex; justify-content: center; position: relative; z-index: 10;">
+
+            <!-- STATE 1: INITIAL HOLOGRAPHIC TICKET -->
+            <a href="details.html" id="initial-ticket" class="ticket-link"
+                style="text-decoration: none; color: inherit; cursor: pointer;">
+                <div class="holo-ticket-container" data-tilt style="animation: holo-float 6s ease-in-out infinite;">
+                    <div class="holo-ticket">
+                        <div class="ticket-stub">
+                            <div class="stub-content">
+                                <div class="holo-chip"><span class="chip-line"></span><span class="chip-line"></span>
+                                </div>
+                                <h2 class="stub-title">SUMMIT<br>PASS</h2>
+                                <div class="stub-price"><span
+                                        style="font-size: 1.5rem; vertical-align: top;">₹</span>299</div>
+                                <div class="stub-id">ID: 8X-PRO-GOLD</div>
+                            </div>
+                            <div class="stub-deco-line"></div>
+                        </div>
+                        <div class="ticket-main">
+                            <div class="ticket-header-row"><span class="brand-tag">E-CELL RSCOE</span><span
+                                    class="date-tag">FEB 2026 // PUNE</span></div>
+                            <div class="ticket-body-row">
+                                <h3 class="main-access-title">ALL ACCESS<br>GRANTED</h3>
+                                <p class="main-desc">Unlock the full experience. Keynotes, Networking, and Exclusive
+                                    Perks.</p>
+                                <div class="feature-grid">
+                                    <div class="feat-item"><span class="feat-icon">⚡</span> 2 Days Access</div>
+                                    <div class="feat-item"><span class="feat-icon">📍</span> RSCOE main Auditorium</div>
+                                    <div class="feat-item"><span class="feat-icon">💎</span> VIP Entry</div>
+                                </div>
+                            </div>
+                            <div class="ticket-shine"></div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- STATE 2: LUXURY VIP PASS (Hidden by Default) -->
+            <div id="success-ticket" style="display: none; perspective: 1500px;">
+                <div class="luxury-pass" data-tilt
+                    style="width: 350px; height: 550px; background: rgba(10,10,10,0.8); backdrop-filter: blur(30px); border: 2px solid #FFD700; border-radius: 40px; padding: 3rem; position: relative; overflow: hidden; box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);">
+                    <!-- VIP Watermark -->
+                    <div
+                        style="position: absolute; top: 10%; left: -10%; font-size: 8rem; color: rgba(255,215,0,0.03); font-weight: 800; transform: rotate(-20deg);">
+                        GOLD</div>
+
+                    <div class="pass-header"
+                        style="text-align: center; border-bottom: 1px solid rgba(255,215,0,0.2); padding-bottom: 2rem; margin-bottom: 2rem;">
+                        <span style="letter-spacing: 5px; color: #FFD700; font-size: 0.7rem; font-weight: 700;">E-CELL
+                            EXCLUSIVE</span>
+                        <h2
+                            style="font-family: 'Clash Display', sans-serif; color: #fff; margin-top: 10px; font-size: 2rem;">
+                            VIP PASS</h2>
+                    </div>
+
+                    <div class="pass-id-block" style="margin-bottom: 3rem;">
+                        <span
+                            style="font-size: 0.6rem; color: #888; letter-spacing: 3px; display: block; margin-bottom: 10px;">AUTHORIZED
+                            ATTENDEE</span>
+                        <h3 id="vip-name"
+                            style="font-family: 'Clash Display', sans-serif; font-size: 1.8rem; color: #fff; text-transform: uppercase;">
+                            JOHN DOE</h3>
+                    </div>
+
+                    <div class="pass-details"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+                        <div><span style="font-size: 0.6rem; color: #888; display: block;">SERIAL</span><span
+                                id="vip-serial"
+                                style="color: #FFD700; font-family: 'Satoshi', sans-serif; font-weight: 700;">#882-CONF</span>
+                        </div>
+                        <div><span style="font-size: 0.6rem; color: #888; display: block;">SEAT</span><span
+                                style="color: #fff; font-family: 'Satoshi', sans-serif; font-weight: 700;">PREMIUM</span>
+                        </div>
+                    </div>
+
+                    <!-- Unique Scannable QR Code -->
+                    <div class="qr-section"
+                        style="margin-bottom: 2.5rem; display: flex; align-items: center; justify-content: center; position: relative;">
+                        <div
+                            style="padding: 10px; background: #fff; border-radius: 12px; box-shadow: 0 0 20px rgba(255,215,0,0.3); position: relative;">
+                            <img id="vip-qr" src="" alt="Access QR"
+                                style="width: 100px; height: 100px; display: block;">
+                            <!-- Corner Accents -->
+                            <div
+                                style="position: absolute; top: -5px; left: -5px; width: 20px; height: 20px; border-top: 2px solid #FFD700; border-left: 2px solid #FFD700;">
+                            </div>
+                            <div
+                                style="position: absolute; bottom: -5px; right: -5px; width: 20px; height: 20px; border-bottom: 2px solid #FFD700; border-right: 2px solid #FFD700;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Bio-Metric Pulse -->
+                    <div
+                        style="width: 100%; height: 60px; background: rgba(0,0,0,0.4); border-radius: 20px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,215,0,0.1);">
+                        <div
+                            style="width: 30px; height: 30px; border: 2px solid #FFD700; border-radius: 50%; opacity: 0.5; animation: pulse-vip 2s infinite;">
+                        </div>
+                        <span
+                            style="margin-left: 15px; font-size: 0.55rem; color: #FFD700; letter-spacing: 2px; font-weight: 600;">ACTIVE
+                            IDENTITY ENCRYPTED</span>
+                    </div>
+
+                    <div class="pass-footer"
+                        style="position: absolute; bottom: 2rem; left: 0; width: 100%; text-align: center;">
+                        <span style="color: #444; font-size: 0.5rem; letter-spacing: 5px;">RSCOE SUMMIT // FEB
+                            2026</span>
+                    </div>
+
+                    <div class="luxury-glint"
+                        style="position: absolute; inset: 0; background: linear-gradient(135deg, transparent 40%, rgba(255,215,0,0.15) 50%, transparent 60%); background-size: 200% 200%; pointer-events: none; animation: luxury-shine 5s linear infinite;">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <style>
+        @keyframes pulse-vip {
+            0% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes luxury-shine {
+            0% {
+                background-position: -200% -200%;
+            }
+
+            100% {
+                background-position: 200% 200%;
+            }
+        }
+    </style>
+
+    <script>
+        // UNIVERSAL TILT COMPONENT
+        const applyTilt = (selector, innerSelector) => {
+            const container = document.querySelector(selector);
+            const card = document.querySelector(innerSelector);
+            if (!container || !card) return;
+
+            container.addEventListener('mousemove', (e) => {
+                const rect = container.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -15;
+                const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 15;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            container.addEventListener('mouseleave', () => {
+                card.style.transform = `rotateX(0) rotateY(0)`;
+            });
+        };
+
+        // INITIALIZE BASED ON STATE
+        window.addEventListener('load', () => {
+            const userName = localStorage.getItem('userName');
+            const initialTicket = document.getElementById('initial-ticket');
+            const successTicket = document.getElementById('success-ticket');
+
+            if (userName) {
+                // SWITCH TO LUXURY STATE
+                if (initialTicket) initialTicket.style.display = 'none';
+                if (successTicket) {
+                    successTicket.style.display = 'block';
+
+                    const uniqueID = Math.random().toString(36).substr(2, 9).toUpperCase();
+                    const qrData = `IGNITE26-GOLD-${userName}-${uniqueID}`;
+
+                    document.getElementById('vip-name').textContent = userName;
+                    document.getElementById('vip-serial').textContent = "#" + uniqueID.substr(0, 5) + "-PASS";
+
+                    // Generate Scannable QR
+                    const qrImg = document.getElementById('vip-qr');
+                    if (qrImg) qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}&bgcolor=ffffff&color=000000`;
+
+                    applyTilt('#success-ticket', '.luxury-pass');
+
+                    gsap.from("#success-ticket", {
+                        scale: 0.5,
+                        rotateY: 90,
+                        opacity: 0,
+                        duration: 1.5,
+                        ease: "expo.out"
+                    });
+                }
+            } else {
+                // INITIAL STATE
+                applyTilt('.holo-ticket-container', '.holo-ticket');
+            }
+        });
+    </script>
+    <script src="js/main.js"></script>
+    <div class="lapis-footer">
+        Website Made By <span>Lapis and Corporation</span> | <a href="#"
+            onclick="localStorage.clear(); location.reload();"
+            style="color: var(--accent); text-decoration: none; margin-left: 10px; font-size: 0.7rem;">Reset Session</a>
+    </div>
+</body>
+
+</html>
